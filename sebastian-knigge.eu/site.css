@@ -433,6 +433,13 @@ figure .pdf-embed {
 	font-style: italic;
 }
 
+/* Several footnotes form one block under a single rule */
+.footnote + .footnote {
+	margin-top: 0.5rem;
+	padding-top: 0;
+	border-top: 0;
+}
+
 .postscript {
 	margin-top: 3rem;
 	padding: 1.1rem 1.25rem;
