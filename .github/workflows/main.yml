@@ -7,7 +7,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 2
     - name: Configure AWS Credentials
       uses: aws-actions/configure-aws-credentials@v1
       with:
@@ -27,3 +29,20 @@ jobs:
     - name: Invalidate cloudfront distribution
       run: aws cloudfront create-invalidation --distribution-id E14XKNUUIRPNBX --paths "/*"
       # TO DO: hide id in secrets
+
+    - name: Notify IndexNow
+      continue-on-error: true
+      env:
+        INDEXNOW_KEY: 8f9806418a39d872faf304ada532ab00
+      run: |
+        URLS=$(git diff --name-only HEAD~1 HEAD -- sebastian-knigge.eu/ \
+          | grep -E '\.(html|pdf)$' \
+          | grep -v -E '/(navigation|headline|impressumsleiste|startseite)\.html$' \
+          | sed -e 's#^sebastian-knigge.eu/#https://sebastian-knigge.eu/#' -e 's#/index\.html$#/#' \
+          | jq -R . | jq -s -c .)
+        if [ "$URLS" = "[]" ]; then echo "Keine geaenderten URLs"; exit 0; fi
+        jq -n --arg key "$INDEXNOW_KEY" --argjson urls "$URLS" \
+          '{host: "sebastian-knigge.eu", key: $key, keyLocation: ("https://sebastian-knigge.eu/" + $key + ".txt"), urlList: $urls}' \
+        | curl -sS -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data-binary @- -w '\nHTTP %{http_code}\n'

@@ -17,3 +17,5 @@ My homepages content is custom HTML code in the following directory: [sebastian-
 # Deploy
 A GitHub action is set on the main branch. I.e., whenever there is a PR or push to the main (remote) branch the [sebastian-knigge.eu](./sebastian-knigge.eu/) is pushed to the s3 bucket hosting a static webpage and automatically made public. The CloudFront distribution is invalidated to update the cash. The action is defined in [.github/workflows/main.yaml](./.github/workflows/main.yaml).
 
+# SEO
+Every new article needs a `<url>` entry (with `<loc>` and `<lastmod>`, plus `xhtml:link` hreflang entries for DE/EN pairs) in [sebastian-knigge.eu/sitemap.xml](./sebastian-knigge.eu/sitemap.xml). After each deploy, changed HTML and PDF URLs are sent to IndexNow (Bing etc.) by the workflow.
