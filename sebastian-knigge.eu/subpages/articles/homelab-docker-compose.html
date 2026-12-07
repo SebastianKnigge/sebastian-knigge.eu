@@ -22,7 +22,7 @@
 					src="./Figures/Homelab-docker-compose-images/banner-docker-compose.jpeg"
 					alt="Raspberry Pi with an SSD, running a docker compose setup">
 
-				<h1>An analytics server on a Raspberry Pi, in one evening</h1>
+				<h1>An RStudio Server on a Raspberry Pi with Docker Compose, in one evening</h1>
 
 				<p class="lead">I had a Raspberry Pi 4 in a drawer and a spare SSD, and I
 					wanted to see how far I could get in one evening. I didn't have a
@@ -64,7 +64,13 @@
 				In order to connect to my Raspberry Pi, just freshly flashed, I use
 				regular SSH. In addition I used a VS-Code Extension called Remote-SSH
 				which mirrors all files and the environment of the Pi to your local
-				machine. In my case I use a Mac where security tricked me and also my
+				machine.
+			</p>
+
+			<h3>VS Code Remote-SSH on macOS: allow Local Network access</h3>
+
+			<p>
+				In my case I use a Mac where security tricked me and also my
 				friend Claude quite a bit. Some privacy and security settings prohibit
 				local network communication for e.g. VS Code by default. Make sure
 				that:
@@ -91,6 +97,19 @@
 					Code here as my editor.
 				</figcaption>
 			</figure>
+
+			<pre><code>services:
+  rstudio:
+    container_name: rstudio
+    image: rocker/rstudio:latest
+    restart: unless-stopped
+    ports:
+      - &quot;8787:8787&quot;
+    volumes:
+      - /mnt/ssd/rstudio:/home/rstudio
+    environment:
+      PASSWORD: change-me
+      TZ: 'Europe/Vienna'</code></pre>
 
 			<p>
 				The framework used was the rocker rstudio latest image (Rocker

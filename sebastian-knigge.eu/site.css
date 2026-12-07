@@ -1018,3 +1018,15 @@ body.frame {
 	white-space: normal;
 	word-break: break-all;
 }
+
+/* Code blocks: the inline code rule sets nowrap, which a block must undo */
+.article pre {
+	margin: 1.5rem 0;
+	overflow-x: auto;
+}
+
+.article pre code {
+	display: block;
+	padding: 0.75rem 1rem;
+	white-space: pre;
+}
