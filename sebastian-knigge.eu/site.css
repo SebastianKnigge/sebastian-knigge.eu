@@ -1002,3 +1002,31 @@ body.frame {
 		display: none;
 	}
 }
+
+/* Download box for documents linked from an article */
+.article .download {
+	margin: 1.5rem 0;
+	padding-left: 1rem;
+	border-left: 3px solid currentColor;
+}
+
+.article .download p {
+	margin: 0.25rem 0;
+}
+
+.article .download code {
+	white-space: normal;
+	word-break: break-all;
+}
+
+/* Code blocks: the inline code rule sets nowrap, which a block must undo */
+.article pre {
+	margin: 1.5rem 0;
+	overflow-x: auto;
+}
+
+.article pre code {
+	display: block;
+	padding: 0.75rem 1rem;
+	white-space: pre;
+}
